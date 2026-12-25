@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+
+  <title>Frontend Me ntor | Gamer sign-up form</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+
+   <!-- Brand column starts -->
+
+    <div class="brand-section">
+
+        <div class="logo">
+            <!-- Add your logo image here -->
+              <img src="assets/images/logo.svg" alt="Company Logo">
+        </div>
+
+        <div class = "logo_one">
+          <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTBATdEzGyfo7CY2eELb4qStld90g74F0ui1_Wq9w2gxXn1haSJKX18aix8oEc" alt="image" width="30px" height="30px">
+          <h2>Join the nexus</h2>
+        </div>
+        
+
+        <p id = "text">Initialize your NEONCORE identity</p>
+
+        <hr id = "hr">
+
+        <!-- Operator ID readout -->
+
+        <div class="op_id">
+
+            <h3>Operator ID</h3>
+
+            <p id="ready-count">0/5 ready</p>
+
+            <p id="callsign-status">Unassigned</p>
+
+        </div>
+
+        <!-- Field statuses -->
+
+        <div class="field-status">
+
+            <p>Callsign: <span id="callsign-status-row">Pending</span></p>
+
+            <p>Email: <span id="email-status">Required</span></p>
+
+            <p>Password: <span id="password-status">Required</span></p>
+
+            <p>Confirm: <span id="confirm-status">Locked</span></p>
+
+            <p>Terms: <span id="terms-status">Required</span></p>
+
+        </div>
+
+    </div>
+
+    <!-- Brand column ends -->
+
+
+    <!-- Sign-up form starts -->
+
+    <main class="form-section">
+
+        <h2>New operator</h2>
+
+        <p class="required-text">All fields required</p>
+
+        <form id="register-form">
+
+            <!-- Callsign -->
+
+            <div class="form-group">
+
+                <label for="callsign">Callsign</label>
+
+                <input
+                    type="text"
+                    id="callsign"
+                    name="callsign"
+                    placeholder="e.g. Vortex_07"
+                    minlength="3"
+                    maxlength="20"
+                    required
+                >
+
+                <small>3–20 characters: letters, numbers, _ or -</small>
+
+                <p class="error" id="callsign-error" aria-live="polite"></p>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label for="email">Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+                <p class="error" id="email-error" aria-live="polite"></p>
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter a password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button type="button" class="toggle-password"
+                        data-target="password">
+                        Show
+                    </button>
+
+                </div>
+
+                <small>At least 8 characters</small>
+
+                <!-- Password strength -->
+
+                <div class="strength-section">
+
+                    <p>Password strength:</p>
+
+                    <span id="password-strength">Weak</span>
+
+                </div>
+
+                <p class="error" id="password-error" aria-live="polite"></p>
+
+            </div>
+
+
+            <!-- Confirm password -->
+
+            <div class="form-group">
+
+                <label for="confirm-password">Confirm password</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                    <button type="button" class="toggle-password"
+                        data-target="confirm-password">
+                        Show
+                    </button>
+
+                </div>
+
+                <p class="error" id="confirm-error" aria-live="polite"></p>
+
+            </div>
+
+
+            <!-- Terms and conditions -->
+
+            <div class="checkbox">
+
+                <input
+                    type="checkbox"
+                    id="terms"
+                    name="terms"
+                    required
+                >
+
+                <label for="terms">
+                    I accept the
+                    <a href="#">Terms</a> and
+                    <a href="#">Privacy Policy</a>.
+                </label>
+
+                <p class="error" id="terms-error" aria-live="polite"></p>
+
+            </div>
+
+
+            <!-- Submit button -->
+
+            <button type="submit" id="btn">
+
+                Initialize account
+
+            </button>
+
+            <!-- Loading message -->
+
+            <p id="loading" hidden>Transmitting_</p>
+
+        </form>
+
+
+        <!-- Login link -->
+
+        <div class="operator">
+
+            <p>Already an operator?</p>
+
+            <a href="login.html" id="login">Log in</a>
+
+        </div>
+
+    </main>
+
+    <!-- Sign-up form ends -->
+
+
+    <!-- Success view starts -->
+
+    <section id="success-section" hidden>
+
+        <h2>Handshake complete</h2>
+
+        <p id="success-message">
+            Operator provisioned. Your account is ready.
+        </p>
+
+        <a href="login.html">Continue to log in</a>
+
+    </section>
+  <!-- Success view ends -->
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+
+  <script src = "script.js"></script>
+</body>
+</html>

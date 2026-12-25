@@ -1,0 +1,755 @@
+
+/* ==========================================
+   1. GOOGLE FONTS
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+
+/* ==========================================
+   2. CSS VARIABLES
+========================================== */
+
+:root {
+    --neutral-950: hsl(214 37% 4%);
+    --neutral-900: hsl(210 39% 7%);
+    --neutral-800: hsl(211 30% 13%);
+    --neutral-700: hsl(211 22% 24%);
+    --neutral-600: hsl(210 18% 42%);
+    --neutral-500: hsl(211 14% 50%);
+    --neutral-400: hsl(211 13% 55%);
+    --neutral-300: hsl(211 18% 68%);
+    --neutral-100: hsl(208 49% 92%);
+    --neutral-50: hsl(204 60% 97%);
+
+    --lime-500: hsl(77 90% 59%);
+    --lime-700: hsl(77 67% 39%);
+
+    --red-400: hsl(4 100% 74%);
+    --amber-400: hsl(40 100% 65%);
+}
+
+
+/* ==========================================
+   3. UNIVERSAL RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    background-color: var(--neutral-950);
+    color: var(--neutral-100);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+
+/* ==========================================
+   4. LEFT BRAND SECTION
+========================================== */
+
+.brand-section {
+    padding: 60px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 24px;
+
+    border-right: 1px solid var(--neutral-800);
+}
+
+
+/* Company logo */
+
+.logo img {
+    width: 130px;
+    height: auto;
+
+    margin-bottom: 24px;
+}
+
+
+/* Main heading */
+
+.logo_one {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo_one img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.logo_one h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 5vw, 72px);
+    line-height: 1.1;
+
+    font-weight: 800;
+    letter-spacing: 0.04em;
+
+    text-transform: uppercase;
+    color: var(--neutral-100);
+}
+
+
+/* Tagline */
+
+#text {
+    font-size: 12px;
+    line-height: 24px;
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    color: var(--neutral-400);
+
+    margin-bottom: 12px;
+}
+
+
+/* Horizontal line */
+
+#hr {
+    width: 100%;
+
+    border: none;
+    border-top: 1px solid var(--neutral-700);
+
+    margin-bottom: 4px;
+}
+
+
+/* ==========================================
+   5. OPERATOR ID
+========================================== */
+
+.op_id {
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+
+    align-items: center;
+}
+
+.op_id h3 {
+    font-size: 12px;
+    font-weight: 400;
+
+    color: var(--neutral-400);
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+#ready-count {
+    font-size: 11px;
+
+    color: var(--neutral-400);
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+#callsign-status {
+    grid-column: 1 / -1;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+
+    color: var(--neutral-300);
+    text-transform: uppercase;
+}
+
+
+/* ==========================================
+   6. FIELD STATUS
+========================================== */
+
+.field-status {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.field-status p {
+    display: flex;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--neutral-800);
+    padding-bottom: 5px;
+
+    font-size: 11px;
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+    color: var(--neutral-300);
+}
+
+.field-status span {
+    color: var(--neutral-400);
+}
+
+
+/* ==========================================
+   7. RIGHT FORM SECTION
+========================================== */
+
+.form-section {
+    position: relative;
+
+    width: min(440px, calc(100% - 64px));
+
+    margin: auto;
+    padding: 32px;
+
+    background-color: var(--neutral-900);
+
+    border: 1px solid var(--neutral-700);
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: center;
+
+    gap: 16px;
+}
+
+
+/* Decorative corners */
+
+.form-section::before,
+.form-section::after {
+    content: '';
+
+    position: absolute;
+
+    width: 14px;
+    height: 14px;
+
+    border-color: var(--lime-500);
+    border-style: solid;
+}
+
+.form-section::before {
+    top: -1px;
+    left: -1px;
+
+    border-width: 1px 0 0 1px;
+}
+
+.form-section::after {
+    bottom: -1px;
+    right: -1px;
+
+    border-width: 0 1px 1px 0;
+}
+
+
+/* Form heading */
+
+.form-section > h2 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.required-text {
+    font-size: 10px;
+
+    color: var(--neutral-400);
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    text-align: right;
+}
+
+
+/* Form */
+
+#register-form {
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================
+   8. INPUT GROUPS
+========================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+
+/* Labels */
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 700;
+
+    color: var(--neutral-300);
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.form-group label::before {
+    content: '> ';
+    color: var(--lime-500);
+}
+
+
+/* Inputs */
+
+.form-group input {
+    width: 100%;
+    height: 44px;
+
+    padding: 10px 12px;
+
+    background-color: var(--neutral-950);
+
+    border: 1px solid var(--neutral-700);
+    border-radius: 0;
+
+    outline: none;
+
+    color: var(--neutral-100);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+}
+
+
+/* Placeholder */
+
+.form-group input::placeholder {
+    color: var(--neutral-500);
+}
+
+
+/* Input focus */
+
+.form-group input:focus {
+    border-color: var(--lime-500);
+    outline: 1px solid var(--lime-500);
+}
+
+
+/* Instructions */
+
+.form-group small {
+    color: var(--neutral-400);
+
+    font-size: 11px;
+    line-height: 16px;
+}
+
+
+/* ==========================================
+   9. PASSWORD BOX
+========================================== */
+
+.password-box {
+    display: flex;
+    align-items: center;
+
+    background-color: var(--neutral-950);
+
+    border: 1px solid var(--neutral-700);
+}
+
+.password-box input {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+}
+
+.password-box:focus-within {
+    outline: 1px solid var(--lime-500);
+}
+
+.toggle-password {
+    padding: 10px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--neutral-300);
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   10. PASSWORD STRENGTH
+========================================== */
+
+.strength-section {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 11px;
+
+    color: var(--neutral-400);
+}
+
+#password-strength {
+    color: var(--amber-400);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+
+/* ==========================================
+   11. ERROR MESSAGES
+========================================== */
+
+.error {
+    color: var(--red-400);
+
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.error:empty {
+    display: none;
+}
+
+
+/* ==========================================
+   12. CHECKBOX
+========================================== */
+
+.checkbox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 20px 0;
+
+    font-size: 12px;
+    line-height: 20px;
+
+    color: var(--neutral-300);
+}
+
+.checkbox input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: var(--lime-500);
+}
+
+.checkbox label {
+    flex: 1;
+}
+
+.checkbox a {
+    color: var(--lime-500);
+    text-decoration: underline;
+}
+
+.checkbox .error {
+    flex-basis: 100%;
+}
+
+
+/* ==========================================
+   13. SUBMIT BUTTON
+========================================== */
+
+#btn {
+    width: 100%;
+    min-height: 44px;
+
+    background-color: var(--lime-500);
+    color: var(--neutral-950);
+
+    border: none;
+    border-radius: 0;
+
+    font-family: 'JetBrains Mono', monospace;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+#btn:hover {
+    background-color: var(--lime-700);
+}
+
+#btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Loading */
+
+#loading {
+    color: var(--lime-500);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* ==========================================
+   14. LOGIN SECTION
+========================================== */
+
+.operator {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: 8px;
+
+    font-size: 12px;
+}
+
+.operator p {
+    color: var(--neutral-400);
+}
+
+.operator a {
+    color: var(--lime-500);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   15. SUCCESS SECTION
+========================================== */
+
+#success-section {
+    grid-column: 1 / -1;
+
+    min-height: 70vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 24px;
+    text-align: center;
+}
+
+#success-section[hidden] {
+    display: none;
+}
+
+#success-section h2 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 24px;
+    color: var(--lime-500);
+}
+
+#success-section p {
+    color: var(--neutral-300);
+    line-height: 24px;
+}
+
+#success-section a {
+    color: var(--lime-500);
+}
+
+
+/* ==========================================
+   16. FOOTER
+========================================== */
+
+.attribution {
+    grid-column: 1 / -1;
+
+    padding: 16px;
+
+    text-align: center;
+
+    color: var(--neutral-400);
+    font-size: 11px;
+}
+
+.attribution a {
+    color: var(--lime-500);
+}
+
+
+/* ==========================================
+   17. TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-section {
+        width: 100%;
+        max-width: 520px;
+
+        margin: auto;
+
+        padding: 32px 24px;
+
+        border-right: none;
+        gap: 20px;
+    }
+
+    .logo img {
+        margin-bottom: 8px;
+    }
+
+    .logo_one h2 {
+        font-size: 40px;
+        line-height: 48px;
+    }
+
+    .form-section {
+        width: calc(100% - 48px);
+        max-width: 440px;
+
+        margin: 16px auto 32px;
+        padding: 24px;
+    }
+
+    #success-section {
+        grid-column: 1;
+    }
+
+    .attribution {
+        grid-column: 1;
+    }
+
+}
+
+
+/* ==========================================
+   18. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 375px) {
+
+    .brand-section {
+        padding: 24px 16px;
+        gap: 16px;
+    }
+
+    .logo_one {
+        gap: 8px;
+    }
+
+    .logo_one img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .logo_one h2 {
+        font-size: 32px;
+        line-height: 40px;
+    }
+
+    #text {
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+
+    #callsign-status {
+        font-size: 16px;
+    }
+
+    .form-section {
+        width: calc(100% - 16px);
+
+        padding: 20px 12px;
+
+        margin: 8px auto 24px;
+    }
+
+    .form-section > h2 {
+        font-size: 12px;
+    }
+
+    .required-text {
+        font-size: 9px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        font-size: 10px;
+    }
+
+    .checkbox {
+        font-size: 11px;
+    }
+
+    #btn {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================
+   19. ACCESSIBILITY
+========================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--lime-500);
+    outline-offset: 3px;
+}
